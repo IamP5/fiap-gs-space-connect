@@ -2,7 +2,7 @@
 
 A swarm of rovers builds a lunar habitat with no operator, and reassigns a failed rover's work by itself.
 
-![SwarmBuild surface view: a habitat dome under construction, live rovers ringed green, a failed rover ringed red, and the mission HUD with build progress and Earth-uplink delay](./docs/readme/swarmbuild-surface.png)
+![SwarmBuild surface view: a habitat dome under construction, live rovers ringed green, a failed rover ringed red, and the mission HUD with build progress and Earth-uplink delay](./docs/readme/swarmbuild-surface.jpg)
 
 **Live demo:** [fiap-gs-space-connect.vercel.app](https://fiap-gs-space-connect.vercel.app). The hosted demo renders the 3D dashboard from a built-in sample snapshot, with no backend. To watch the swarm build and recover, [run the full stack](#run-the-stack).
 
@@ -51,7 +51,7 @@ The coordinator is the single writer of world state. It runs a 50 ms tick and pu
 - **Frontend:** React 18, TypeScript, Vite, three.js with react-three-fiber and drei, Vitest.
 - **Infrastructure:** Docker, Kubernetes on kind with Kustomize, GitHub Actions, Vercel for the hosted dashboard.
 
-![SwarmBuild orbit view: the Moon with markers for the Lunar Base and Shackleton build sites](./docs/readme/swarmbuild-orbit.png)
+![SwarmBuild orbit view: the Moon with markers for the Lunar Base and Shackleton build sites](./docs/readme/swarmbuild-orbit.jpg)
 
 ## Architecture
 
