@@ -1,0 +1,24 @@
+sequenceDiagram
+  autonumber
+  participant C as Coordinator
+  participant N as NATS
+  participant A as Rover A
+  participant B as Rover B
+  C->>N: task.announce
+  N-->>A: task.announce
+  N-->>B: task.announce
+  A->>N: task.bid.<id>, lower cost
+  B->>N: task.bid.<id>, higher cost
+  Note over C: Auction window (default 400 ms), lowest cost wins
+  C->>N: task.award to Rover A, lease TTL
+  loop Every 500 ms by default, while building
+    A->>N: robot.heartbeat.A
+    N-->>C: heartbeat renews the lease
+  end
+  Note over A: Rover A is killed mid-wall
+  Note over C: Heartbeats stop, the lease expires, task back to UNCLAIMED
+  C->>N: task.announce, same task
+  B->>N: task.bid.<id>
+  C->>N: task.award to Rover B
+  B->>N: task.complete
+  Note over C: Task DONE, the dome still closes
