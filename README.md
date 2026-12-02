@@ -18,7 +18,7 @@ Rovers on the Moon must build a habitat before humans arrive, and Earth is too f
 - **Leases instead of locks.** A rover holds a task through a lease with a TTL that its heartbeats renew. When the heartbeats stop, the lease expires and the task is released exactly once ([`internal/core/lease`](./internal/core/lease)).
 - **Lamport-versioned world state.** Every task carries a Lamport version that the coordinator increments on each award, completion, and failure. The world model merges task states with a CRDT `Merge` that `testing/quick` property tests check for commutativity, idempotence, and associativity ([`internal/core/world`](./internal/core/world)).
 - **Pure core with no I/O.** The four core modules import only the shared domain package and the Go standard library. They have no NATS, no simulation, and no wall clock, so the unit tests run them on an injected logical clock.
-- **Real message bus, one Pod per rover.** All components talk over NATS. On Kubernetes, each of the six rovers runs as its own Pod ([`deploy/k8s`](./deploy/k8s)).
+- **Real message bus, one Pod per rover.** The coordinator, the rovers, and the gateway talk over NATS. The dashboard reaches them through the gateway's WebSocket. On Kubernetes, each of the six rovers runs as its own Pod ([`deploy/k8s`](./deploy/k8s)).
 - **Tested and linted in CI.** Integration tests start an embedded NATS server and check that a task moves to a surviving rover after a TTL expiry or a reported failure. CI runs `go test -race -shuffle=on` on Go 1.25 and stable, `go vet`, and `golangci-lint` with `gosec`, `staticcheck`, and `errcheck`, plus ESLint, a TypeScript typecheck, and Vitest for the dashboard ([`.github/workflows/ci.yml`](./.github/workflows/ci.yml)).
 
 ## How it fits together
