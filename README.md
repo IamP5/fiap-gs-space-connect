@@ -6,6 +6,8 @@ A swarm of rovers builds a lunar habitat with no operator, and reassigns a faile
 
 **Live demo:** [fiap-gs-space-connect.vercel.app](https://fiap-gs-space-connect.vercel.app). The hosted demo renders the 3D dashboard from a built-in sample snapshot, with no backend. To watch the swarm build and recover, [run the full stack](#run-the-stack).
 
+![SwarmBuild orbit view: the Moon with the Earth behind it, and markers for the operational Lunar Base and the Shackleton site under construction](./docs/readme/swarmbuild-orbit.jpg)
+
 ## What it is
 
 Rovers on the Moon must build a habitat before humans arrive, and Earth is too far away to steer them in real time. In SwarmBuild, a coordinator auctions each construction task, and the rovers bid for it. If you kill a rover in the middle of a wall, its claim on the task expires, the task goes back to auction, and another rover finishes the wall. The dome still closes.
@@ -56,8 +58,6 @@ The auction window and the heartbeat interval are configuration values. The diag
 - **Backend:** Go 1.25, NATS (`nats.go`, embedded `nats-server` for tests), `log/slog`.
 - **Frontend:** React 18, TypeScript, Vite, three.js with react-three-fiber and drei, Vitest.
 - **Infrastructure:** Docker, Kubernetes on kind with Kustomize, GitHub Actions, Vercel for the hosted dashboard.
-
-![SwarmBuild orbit view: the Moon with markers for the Lunar Base and Shackleton build sites](./docs/readme/swarmbuild-orbit.jpg)
 
 ## Architecture
 
