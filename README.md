@@ -45,6 +45,12 @@ flowchart LR
 
 The coordinator is the single writer of world state. It runs a 50 ms tick and publishes a full `world.snapshot` 10 times per second. The gateway forwards each snapshot to the browser over a WebSocket, and the dashboard only renders the latest snapshot. It runs no simulation of its own.
 
+### A rover fails, message by message
+
+![Sequence diagram: the coordinator announces a task over NATS, two rovers bid, Rover A wins a lease and renews it with heartbeats, Rover A is killed, the lease expires, the task is announced again, and Rover B wins and completes it](./docs/readme/self-healing.svg)
+
+The auction window and the heartbeat interval are configuration values. The diagram shows the coordinator defaults. The source is [`docs/readme/self-healing.mmd`](./docs/readme/self-healing.mmd), rendered with [Pele](https://pele.run).
+
 ## Tech stack
 
 - **Backend:** Go 1.25, NATS (`nats.go`, embedded `nats-server` for tests), `log/slog`.
